@@ -1,10 +1,6 @@
 [Learnings from A Cloud Guru](https://learn.acloud.guru/course/using-terraform-to-manage-applications-and-infrastructure/dashboard)
 
-<<<<<<< HEAD
-## [Fundamentals](/fundamentals)
-=======
 ## [Fundamentals](./fundamentals)
->>>>>>> ad4ffded61cc0dae653ae84a3b516b9090fbf1dd
 
 [Terraform Registry](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs)
 
