@@ -4,13 +4,19 @@
 
 Initialise a working directory be that new code or cloned code from version control e.g. Github.
 
+** You can show verbose logging by setting the TF_LOG flag **
+
+```PowerShell
+$env:TF_LOG="TRACE"
+```
+
 ```terraform
 terraform init
 ```
 
 **Plan** 
 
-Dry run, what is Terrform code going to create, delete, or modify
+Dry run, what is Terrform code going to create, delete, or modify. 
 
 ```terraform
 terraform plan
@@ -201,7 +207,23 @@ Used to create multiple resources using a map or set of strings.
 
 **Provider**
 
-Which resource provider to use for resource types overiding what Terraform my select by default.
+Providers are defined within the terraform .tf file. These are downloaded by Terraform when you run 
+```terraform
+terraform init
+```
+The providers are stored in a hidden .terraform directory within the working directory.
+
+The Azure provider supports Azure Cli for interactive logons and either a Service Principal or Managed Service Identity for CI.
+
+Authentication guidance can be found [here](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs#authenticating-to-azure)
+
+**Workspaces**
+
+The default workspace is 'default' - this is created when terraform init is run and holds the terraform.tfstate. Additional workspaces can be created which have distinct state files associated with the same terraform code. 
+
+**State**
+
+Terraform state can show you what Terraform is tracking - each workspace has its own state file, which is listed under terraform.tfstate.d.
 
 **Lifecycle**
 
