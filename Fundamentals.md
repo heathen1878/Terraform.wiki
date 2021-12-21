@@ -19,6 +19,8 @@ terraform init
 Dry run, what is Terrform code going to create, delete, or modify. 
 
 ```terraform
+terraform -chdir='.\some path to the terraform root directory\' plan
+
 terraform plan
 ```
 
@@ -26,9 +28,14 @@ terraform plan
 
 Output a deployment plan e.g. 
 
-```terraform 
-terraform plan -out deployment_infra_date
+```terraform
+terraform -chdir='.\some path to the terraform root directory\' plan -out planName
+
+terraform plan -out planName
 ```
+
+![Terraform Plan](http://github.infratechy.co.uk/images/terraform_plan.gif)
+
 
 **Plan -destroy**
 
@@ -52,7 +59,7 @@ terraform apply deployment_infra_date
 
 **Apply -target={Resource Name}**
 
-Apply -var variable={variable}
+Apply -var variableName={variableValue}
 
 Destroy - remove the resources created by Terraform. 
 
