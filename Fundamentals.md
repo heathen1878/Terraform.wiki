@@ -10,7 +10,7 @@ Initialise a working directory be that new code or cloned code from version cont
 $env:TF_LOG="TRACE"
 ```
 
-```terraform
+```shell
 terraform init
 ```
 
@@ -18,7 +18,7 @@ terraform init
 
 Validate syntax of Terraform configuration files and ensures the configuration is consistent. 
 
-```terraform
+```shell
 terraform validate
 ```
 
@@ -26,7 +26,7 @@ terraform validate
 
 Dry run, what is Terrform code going to create, delete, or modify.
 
-```terraform
+```shell
 terraform -chdir='.\some path to the terraform root directory\' plan
 
 terraform plan
@@ -36,7 +36,7 @@ terraform plan
 
 Output a deployment plan for later use e.g. 
 
-```terraform
+```shell
 terraform -chdir='.\some path to the terraform root directory\' plan -out planName -var-file='.\test.tfvars' -var='subscriptionId=000...'
 
 terraform plan -out planName
@@ -49,7 +49,7 @@ terraform plan -out planName
 
 Dry run of destroy
 
-```terraform
+```shell
 terraform plan -destroy
 ```
 
@@ -57,13 +57,13 @@ terraform plan -destroy
 
 Applies changes to ensure the a 'desired state'.
 
-```terraform
+```shell
 terraform apply
 ```
 
 ### Apply {Plan Name}
 
-```terraform
+```shell
 terraform apply deployment_infra_date
 ```
 
@@ -79,4 +79,44 @@ Remove the resources created by Terraform.
 
 Terraform relies on providers to manage resources; a provider is a logical abstraction of the upstream API e.g. Azure Resource Manager. Providers can be found [here.](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs)
 
+
+
+## Resources
+
+```go
+resource "resource_type" "resource_type_name" {
+    argument_name = argument_value
+}
+
+// for example
+resource "azurerm_resource_group" "my_resource_group" {
+    name = "rg-1" // mandatory
+    location = "northeurope" // mandatory
+    tags = { // optional
+        environment = "prod"
+    }
+}
+```
+
+### Meta-Arguments
+
+#### Depends_On
+
+Used to specify dependencies which Terraform cannot automatically resolve.
+
+#### Count
+
+Used to create multiple resources using an integer - like the copy element in ARM.
+
+#### For_each
+
+Used to create multiple resources using a map or set of strings.
+
+#### Provider
+
+Providers are defined within the terraform .tf file. These are downloaded by Terraform when you run terraform init. The providers are stored in a hidden .terraform directory within the working directory.
+
+#### Lifecycle
+
+Customisations for resource types...
 
