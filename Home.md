@@ -1,10 +1,24 @@
-[Learnings from A Cloud Guru](https://learn.acloud.guru/course/using-terraform-to-manage-applications-and-infrastructure/dashboard)
+## Fundamentals
+[Terraform Commands](./fundamentals)
 
-## [Fundamentals](./fundamentals)
+### Authentication
 
-[Terraform Registry](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs)
-
+#### Local Development
 [Local authentication](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/guides/azure_cli)
+
+```shell
+# Login using Azure CLI
+az login
+
+# What is the default subscription?
+az account show -o table
+
+# List Subscriptions
+az account list -o table
+
+# Set subscription
+az account set --subscription="SubscriptionId"
+```
 
 [MSI authentication](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/guides/managed_service_identity)
 
@@ -12,4 +26,3 @@
 
 ## Terraform state
 Lab / dev - local state is fine whereas in production environments state should be stored remotely.
-
