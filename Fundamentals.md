@@ -6,8 +6,14 @@ Initialise a working directory be that new code or cloned code from version cont
 
 **NOTE: You can show verbose logging by setting the TF_LOG flag**
 
+PowerShell
 ```PowerShell
 $env:TF_LOG="TRACE"
+```
+
+Bash
+```shell
+export TF_LOG="TRACE"
 ```
 
 ```shell
@@ -45,6 +51,14 @@ terraform plan -out planName
 ![Terraform Plan](http://github.infratechy.co.uk/images/terraform_plan.gif)
 
 
+### Plan -state
+ 
+Use a state file outside of the root directory e.g.
+
+```shell
+terraform -chdir='.\some path to the terraform root directory\' plan -out 'Env/planName' -var-file='.\test.tfvars' -var='subscriptionId=000...' -state='Env/terraform.tfstate'
+```
+
 ### Plan -destroy
 
 Dry run of destroy
@@ -65,6 +79,12 @@ terraform apply
 
 ```shell
 terraform apply deployment_infra_date
+```
+
+### Apply -state {Plan Name} 
+
+```shell
+terraform apply -state='Env/terraform.tfstate' 'Env/planName'
 ```
 
 ### Apply -target={Resource Name}
