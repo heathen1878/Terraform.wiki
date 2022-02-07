@@ -37,3 +37,17 @@ for example
 terraform state list -state="/home/domc/mysource/Terraform/OpenVPN/Learning/terraform.tfstate"
 ```
 
+**NOTE**
+Messed up state by running Terraform init, then removing code which initialised a provider...use 
+
+```
+terraform state rm -state="/home/path/to/the/state/file"
+```
+
+for example
+
+```
+terraform state rm -state="/home/domc/mysource/Terraform/OpenVPN/Learning/terraform.tfstate"
+```
+
+
