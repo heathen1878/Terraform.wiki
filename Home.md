@@ -25,4 +25,6 @@ az account set --subscription="SubscriptionId"
 [SP authentication](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/guides/service_principal_client_certificate)
 
 ## Terraform state
-Lab / dev - local state is fine whereas in production environments state should be stored remotely.
+
+Terraform state contains all resources Terraform knows about in your particular environment. To show the current state use `terraform state list -state="/home/path/to/the/state/file"` for example `terraform state list -state="/home/domc/mysource/Terraform/OpenVPN/Learning/terraform.tfstate"`
+
