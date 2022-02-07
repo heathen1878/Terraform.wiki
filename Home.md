@@ -41,13 +41,13 @@ terraform state list -state="/home/domc/mysource/Terraform/OpenVPN/Learning/terr
 Messed up state by running Terraform init, then removing code which initialised a provider...use 
 
 ```
-terraform state rm -state="/home/path/to/the/state/file"
+terraform state rm -state="/home/path/to/the/state/file" state address
 ```
 
 for example
 
 ```
-terraform state rm -state="/home/domc/mysource/Terraform/OpenVPN/Learning/terraform.tfstate"
+terraform state rm -state="/home/domc/mysource/Terraform/OpenVPN/Learning/terraform.tfstate data.http.myIp"
 ```
 
 
