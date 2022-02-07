@@ -26,5 +26,14 @@ az account set --subscription="SubscriptionId"
 
 ## Terraform state
 
-Terraform state contains all resources Terraform knows about in your particular environment. To show the current state use `terraform state list -state="/home/path/to/the/state/file"` for example `terraform state list -state="/home/domc/mysource/Terraform/OpenVPN/Learning/terraform.tfstate"`
+Terraform state contains all resources Terraform knows about in your particular environment. To show the current state use:
+```
+terraform state list -state="/home/path/to/the/state/file"
+``` 
+
+for example 
+
+```
+terraform state list -state="/home/domc/mysource/Terraform/OpenVPN/Learning/terraform.tfstate"
+```
 
