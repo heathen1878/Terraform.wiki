@@ -67,7 +67,7 @@ Dry run of destroy
 terraform plan -destroy
 ```
 
-You would them use `Terraform apply {Plan Name}` to destroy the resources. 
+You would them use `Terraform apply 'plan'` as per this [example](https://github.com/heathen1878/Terraform/wiki/Fundamentals#apply--state-plan-name) to destroy the resources.
 
 ## Apply
 
