@@ -142,3 +142,5 @@ Providers are defined within the terraform .tf file. These are downloaded by Ter
 
 Customisations for resource types...
 
+# Terraform types
+[Maps and Object Patterns and Usage](https://yellowdesert.consulting/2021/05/31/terraform-map-and-object-patterns/#:~:text=Terraform%20variables%20implement%20both%20a%20map%20and%20an,some%20automatic%20conversion%20back%20and%20forth%20between%20them.)
