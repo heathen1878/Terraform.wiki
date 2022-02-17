@@ -50,4 +50,16 @@ for example
 terraform state rm -state="/home/domc/mysource/Terraform/OpenVPN/Learning/terraform.tfstate data.http.myIp"
 ```
 
+### Importing resources into Terraform state
+
+```
+terraform import -state="/home/path/to/the/state/file" resourcetype.resourcename application_id
+```
+
+for example
+
+```
+terraform import -state=/home/domc/mysource/Terraform/vNetGateway/Test/terraform.tfstate azuread_application.AzureVPN 00000000-0000-0000-0000-000000000000
+```
+
 
