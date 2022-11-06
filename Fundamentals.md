@@ -107,8 +107,33 @@ The backend block within the Terraform settings block can be used to define wher
 
 ```go
 terraform {
-    backend "azurerm" {}
+    backend "azurerm" {
+        storage_account_name = "storage_account_name"
+        container_name       = "container"
+        key                  = "someting.tfstate"
+        access_key           = "storage_account_access_key"
+        sas_token            = "storage_account_sas_token"
+    }
 }
+```
+
+The values above can be passed using backend.tfvars and environment variables. For example the `storage_account_name`, `container_name` and `key` could be stored witin `backend.tfvars` - this will be referenced during `terraform init` using the `-backend-config` flag. The `access_key` or `sas_token` should be kept secret and would most likely be initialised at runtime using some form of wrapper script for example...
+
+```PowerShell
+Param
+(
+    [Parameter(Mandatory)]
+    [string]$storage_account_name
+)
+...
+$ACCESS_KEY = Get-AzStorageAccountKey -ResourceGroupName (Get-AzResource -Name $storage_account_name).ResourceGroupName -Name $storage_account_name | Where-Object {$_.KeyName -eq "key1"}
+...
+$env:ARM_ACCESS_KEY=($ACCESS_KEY).Value
+...
+```
+
+
+
 
 
 ```
