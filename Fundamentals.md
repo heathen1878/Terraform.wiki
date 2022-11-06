@@ -97,11 +97,25 @@ Apply -var variableName={variableValue}
 
 Remove the resources created by Terraform. 
 
-# Providers
+# Blocks
 
-Terraform relies on providers to manage resources; a provider is a logical abstraction of the upstream API e.g. Azure Resource Manager. Providers can be found [here.](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs)
+## Terraform
+
+The Terraform settings block for your root module...
+
+The backend block within the Terraform settings block can be used to define where the state file should be located...
+
+```go
+terraform {
+    backend "azurerm" {}
+}
 
 
+```
+
+## Providers
+
+Terraform relies on providers to manage resources; a provider is a logical abstraction of the upstream API e.g. Azure Resource Manager. Providers can be found [here](https://registry.terraform.io/browse/providers?tier=official%2Cpartner).
 
 ## Resources
 
