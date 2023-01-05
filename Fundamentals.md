@@ -132,11 +132,22 @@ $env:ARM_ACCESS_KEY=($ACCESS_KEY).Value
 ...
 ```
 
+To consume Terraform state in other root modules use the `data` source configuration, for example...
 
-
-
-
+```go
+data "terraform_remote_state" "module_name" {
+    backend = "azurerm"
+    
+    config = {
+        storage_account_name = "storage_account_name"
+        container_name       = "container_name"
+        key                  = "module_name.tfstate"
+    }
+    
+}
 ```
+
+The `access_key` or `sas_token` would be accessed via an environment variable as detailed above. 
 
 ## Providers
 
@@ -158,6 +169,12 @@ resource "azurerm_resource_group" "my_resource_group" {
     }
 }
 ```
+
+## Variables
+
+## Outputs
+
+## Locals
 
 ### Meta-Arguments
 
